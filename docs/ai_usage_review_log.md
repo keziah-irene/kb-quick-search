@@ -1,0 +1,11 @@
+# AI Usage Review Log
+
+Project: kb-quick-search
+Tool: Claude Code (VS Code extension)
+Note: All data used in this project is synthetic.
+
+| S.No | Time | What I asked (prompt summary) | What AI produced | Read / Run / Test / Review result | Defect in AI output | Decision |
+|---|---|---|---|---|---|---|
+| 1 | 2026-12-11 11:02 | Draft a README for kb-quick-search: project scope, user story, error handling, "How to set up" and "How to run this project" sections, the given sample output (`vpn` search), and a note that all data is synthetic. | `README.md` with title, synthetic-data note, user story, scope/out-of-scope, project structure, set-up steps, run command, sample output, error-handling table, testing pointer, data policy. | Read: all requested sections are present and the sample output matches word for word. Not run, because `src/kb_search.py` is still empty. | Assumes details not yet in the code: JSON fields (`id`, `title`, `category`), case-insensitive title matching, exact error message wording, standard library only. `git clone <repository-url>` is a placeholder. | Accepted. Update the README once `kb_search.py` is written if its behaviour differs. |
+| 2 | 2026-12-11 11:05 | Log every interaction in this chat to `docs/ai_usage_review_log.md` using the given table columns, including the earlier README entry. | This log file with the table and entries 1–2. | Read: the column names match the requested format, and entry 1 is backfilled. | None found. | Accepted. Add a new row for each later prompt in this chat. |
+| 3 | 2026-12-11 11:11 | Draft short `CLAUDE.md` instructions: project goal, folder layout, always add comment lines, strict rule #1 no secrets or real data, strict rule #2 explain every change before applying it. | `CLAUDE.md` with project goal, folder layout, coding conventions (comments, standard library only, clear errors) and the 2 strict rules. | Read: every requested item is present, and the folder layout matches the actual repo folders. | Added 2 conventions that weren't requested (standard library only, clear error messages). The `id`/`title`/`category` fields are still an assumption, as in entry 1. | Accepted. Remove the extra conventions if they aren't wanted. |
