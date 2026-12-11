@@ -1,0 +1,62 @@
+[
+  {
+    "id": "KB-001",
+    "title": "How to reset your VPN password",
+    "category": "IT Support",
+    "content": "Open the self-service portal, choose Reset VPN, verify with OTP and set a new password of at least 12 characters."
+  },
+  {
+    "id": "KB-002",
+    "title": "Requesting a new laptop",
+    "category": "IT Support",
+    "content": "Raise a hardware request in the service desk, pick the standard model and add your manager as approver. Delivery takes about 5 working days."
+  },
+  {
+    "id": "KB-003",
+    "title": "Applying for annual leave",
+    "category": "HR",
+    "content": "Submit a leave request in the HR portal at least 2 weeks ahead. Your manager approves it and the balance updates automatically."
+  },
+  {
+    "id": "KB-004",
+    "title": "Updating your emergency contact details",
+    "category": "HR",
+    "content": "Go to My Profile in the HR portal, open Emergency Contacts, edit the entry and save. Changes apply immediately."
+  },
+  {
+    "id": "KB-005",
+    "title": "Booking a meeting room",
+    "category": "Facilities",
+    "content": "Use the room booking tool, filter by floor and capacity, select a free slot and confirm. Cancel unused bookings so others can use the room."
+  },
+  {
+    "id": "KB-006",
+    "title": "Reporting a broken desk or chair",
+    "category": "Facilities",
+    "content": "Log a facilities ticket with the desk number and a short description of the fault. The team responds within 2 working days."
+  },
+  {
+    "id": "KB-007",
+    "title": "VPN access for new joiners",
+    "category": "IT Support",
+    "content": "New joiners receive remote access on day one. Install the client from the software centre and sign in with your company account and OTP."
+  },
+  {
+    "id": "KB-008",
+    "title": "Submitting a travel expense claim",
+    "category": "Finance",
+    "content": "Create a claim in the expenses tool, attach scanned receipts and choose the project code. Claims are paid in the next payroll cycle."
+  },
+  {
+    "id": "KB-009",
+    "title": "Understanding your payslip",
+    "category": "Finance",
+    "content": "Your payslip lists gross pay, deductions and net pay. Download past payslips from the payroll section of the HR portal."
+  },
+  {
+    "id": "KB-010",
+    "title": "Setting up multi-factor authentication",
+    "category": "IT Support",
+    "content": "Install the authenticator app, scan the QR code shown at sign-in and enter the 6-digit code to finish setup."
+  }
+]

@@ -4,7 +4,7 @@ Task breakdown of the Requirement Pack (US-1, US-2, US-3). All data is synthetic
 
 | Task ID | Task description | Linked story / AC | How I will check it is done | Status |
 |---|---|---|---|---|
-| T-01 | Create a synthetic data file `data/kb_articles.json` with at least 8 articles (fields `id`, `title`, `category`, `content`) across at least 3 categories. | US-3 AC1, AC3 | Run `python -m json.tool data/kb_articles.json` with no error, then count at least 8 articles and at least 3 distinct categories. All text is made up. | Not started |
+| T-01 | Create a synthetic data file `data/kb_articles.json` with at least 8 articles (fields `id`, `title`, `category`, `content`) across at least 3 categories. | US-3 AC1, AC3 | Run `python -m json.tool data/kb_articles.json` with no error, then count at least 8 articles and at least 3 distinct categories. All text is made up. | Done |
 | T-02 | Write a function in `src/kb_search.py` that loads the articles from the JSON file. | US-3 AC1 | Call it from a quick run and confirm it returns every article in the file. | Not started |
 | T-03 | Show a friendly message and exit cleanly when the data file is missing. | US-3 AC2; US-2 AC3 | Temporarily rename the data file, run the script, and see the message with no traceback. | Not started |
 | T-04 | Show a friendly message and exit cleanly when the data file is not valid JSON. | US-2 AC3 | Use a copy with broken JSON, run the script, and see the message with no traceback. | Not started |
