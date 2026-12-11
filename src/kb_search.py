@@ -1,6 +1,10 @@
 # kb_search.py
 # Knowledge Base Quick Search: search KB articles by keyword from the command line.
 # All data used by this script is synthetic.
+#
+# Usage:
+#   python src/kb_search.py                    # search data/kb_articles.json
+#   python src/kb_search.py --data other.json  # search a different file
 
 import argparse
 import json
@@ -89,4 +93,13 @@ def main():
     print_results(matches, keyword)
 
 if __name__ == "__main__":
-    main()
+    # T-10: never show a Python traceback to the user.
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        # User pressed Ctrl+C or ended input (Ctrl+Z / Ctrl+D).
+        print("\nSearch cancelled.")
+        sys.exit(1)
+    except Exception as error:
+        # Safety net for anything unexpected (e.g. malformed article data).
+        sys.exit(f"Error: something went wrong ({error}).")
