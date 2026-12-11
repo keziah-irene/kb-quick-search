@@ -44,11 +44,38 @@ def parse_args():
     )
     return parser.parse_args()
 
+def get_keyword():
+    """Prompt until the user enters a non-blank keyword, then return it (T-05)."""
+    while True:
+        keyword = input("Enter keyword: ").strip()
+        if keyword:
+            return keyword
+        # Empty or spaces-only input is not searched; ask again.
+        print("Please enter a keyword to search.")
+
+def search_articles(articles, keyword):
+    """Return articles whose title or content contains the keyword (T-06).
+
+    Matching is case-insensitive: 'vpn', 'VPN' and 'Vpn' give the same result.
+    """
+    keyword = keyword.lower()
+    matches = []
+    for article in articles:
+        # .get() avoids a crash if an article is missing a field.
+        title = article.get("title", "").lower()
+        content = article.get("content", "").lower()
+        if keyword in title or keyword in content:
+            matches.append(article)
+    return matches
+
 def main():
-    """Entry point: load the articles. Search is added in T-05 to T-10."""
+    """Entry point: load articles, ask for a keyword and search."""
     args = parse_args()
     articles = load_articles(args.data)
-    print(f"Loaded {len(articles)} article(s).")
+    keyword = get_keyword()
+    matches = search_articles(articles, keyword)
+    # Temporary output: final result format is added in T-07 to T-09.
+    print("Matches:", [article.get("id") for article in matches])
 
 if __name__ == "__main__":
     main()
