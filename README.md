@@ -11,7 +11,7 @@ A command-line script that searches a file of knowledge-base (KB) articles by ke
 ## Scope
 
 - Load KB articles from a local JSON file (`data/kb_articles.json`).
-- Prompt the user for a keyword and return every matching article (case-insensitive match on the title).
+- Prompt the user for a keyword and return every matching article (case-insensitive match on the title or content).
 - Show each result's article ID, title and category.
 - Show clear error messages when a search cannot run or returns nothing.
 - Use synthetic data only.
@@ -66,7 +66,8 @@ kb-quick-search/
      {
        "id": "KB-001",
        "title": "How to reset your VPN password",
-       "category": "IT Support"
+       "category": "IT Support",
+       "content": "Open the self-service portal, choose Reset VPN, verify with OTP..."
      }
    ]
    ```
@@ -81,6 +82,14 @@ python src/kb_search.py
 
 Type a keyword when prompted and press **Enter**.
 
+To search a different data file:
+
+```bash
+python src/kb_search.py --data path/to/other.json
+```
+
+The corrected version from the code review can be run the same way: `python src/review_fixed.py`.
+
 ### Sample output
 
 ```
@@ -92,19 +101,24 @@ Found 2 article(s):
 
 ## Error handling
 
-The script exits cleanly with a clear message instead of a stack trace when a search cannot run:
+The script never shows a Python error trace. When a search cannot run, it prints one of these messages (`<path>` is the data file path):
 
-| Situation | Example message |
-|---|---|
-| Empty or blank keyword | `Error: Please enter a keyword to search.` |
-| No matching articles | `No articles found for 'printer'.` |
-| Data file missing | `Error: KB file not found at data/kb_articles.json.` |
-| Data file is not valid JSON | `Error: KB file is not valid JSON.` |
-| Article missing a required field | `Error: Article entry is missing 'id', 'title' or 'category'.` |
+| Situation | Message | What happens next |
+|---|---|---|
+| Empty or blank keyword | `Please enter a keyword to search.` | Asks for a keyword again |
+| No matching articles | `No articles found for 'printer'.` | Exits |
+| Data file missing | `Error: KB file not found at <path>.` | Exits (code 1) |
+| Data file is not valid JSON | `Error: KB file at <path> is not valid JSON.` | Exits (code 1) |
+| Data file is not a list of articles | `Error: KB file at <path> must contain a list of articles.` | Exits (code 1) |
+| Data file can't be read | `Error: KB file at <path> could not be read.` | Exits (code 1) |
+| Ctrl+C or end of input at the prompt | `Search cancelled.` | Exits (code 1) |
+| Any other unexpected error | `Error: something went wrong (<details>).` | Exits (code 1) |
+
+`src/review_fixed.py` also checks that every article has `id`, `title`, `category` and `content`, and shows a generic message without Python details for unexpected errors.
 
 ## Testing
 
-Manual test cases and their results are recorded in [tests/manual_test_results.md](tests/manual_test_results.md). They cover a matching keyword, mixed-case input, no matches, a blank keyword, and a missing or malformed data file.
+Manual test cases and their results are recorded in [tests/manual_test_results.md](tests/manual_test_results.md). TC-01 to TC-07 cover a matching keyword, uppercase input, a content-only match, no matches, a blank keyword, a missing data file and an invalid JSON file. The code review and the test results for the corrected version are in [docs/code_review.md](docs/code_review.md).
 
 ## Data policy
 

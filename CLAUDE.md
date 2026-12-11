@@ -4,7 +4,7 @@
 kb-quick-search is a command-line Python script that lets an employee search a file of knowledge-base (KB) articles by keyword. It shows matching articles as `[ID] Title  (Category)` and gives clear error messages when a search cannot run (blank keyword, no matches, missing or invalid data file).
 
 ## Folder layout
-- `data/kb_articles.json`: synthetic KB articles (`id`, `title`, `category`).
+- `data/kb_articles.json`: synthetic KB articles (`id`, `title`, `category`, `content`). Search matches the title or content, case-insensitive.
 - `src/kb_search.py`: the main search script.
 - `src/review_fixed.py`: the version of the script with code review fixes applied.
 - `tests/manual_test_results.md`: manual test cases and their results.
