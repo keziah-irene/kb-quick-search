@@ -68,14 +68,25 @@ def search_articles(articles, keyword):
             matches.append(article)
     return matches
 
+def print_results(matches, keyword):
+    """Print the match count and each result, or a no-match message (T-07 to T-09)."""
+    if not matches:
+        # T-09: nothing matched the keyword.
+        print(f"No articles found for '{keyword}'.")
+        return
+    # T-08: total number of matches.
+    print(f"Found {len(matches)} article(s):")
+    # T-07: one line per article as "[ID] Title  (Category)".
+    for article in matches:
+        print(f"  [{article.get('id')}] {article.get('title')}  ({article.get('category')})")
+
 def main():
     """Entry point: load articles, ask for a keyword and search."""
     args = parse_args()
     articles = load_articles(args.data)
     keyword = get_keyword()
     matches = search_articles(articles, keyword)
-    # Temporary output: final result format is added in T-07 to T-09.
-    print("Matches:", [article.get("id") for article in matches])
+    print_results(matches, keyword)
 
 if __name__ == "__main__":
     main()
